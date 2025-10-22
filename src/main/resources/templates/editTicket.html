@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Ticket</title>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Ticket</h1>
+        <form th:action="@{/editTicket}" th:object="${ticket}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" th:field="*{name}" class="form-control" id="name" placeholder="Enter name">
+            </div>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="text" th:field="*{price}" class="form-control" id="price" placeholder="Enter price">
+            </div>
+            <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="text" th:field="*{eventDate}" class="form-control" id="eventDate" placeholder="Enter event date">
+            </div>
+            <div class="form-group">
+                <label for="eventTime">Event Time</label>
+                <input type="text" th:field="*{eventTime}" class="form-control" id="eventTime" placeholder="Enter event time">
+            </div>
+            <div class="form-group">
+                <label for="venue">Venue</label>
+                <input type="text" th:field="*{venue}" class="form-control" id="venue" placeholder="Enter venue">
+            </div>
+            <div class="form-group">
+                <label for="seatNumber">Seat Number</label>
+                <input type="text" class="form-control" th:field="*{seatNumber}"  id="seatNumber" name="seatNumber" required>
+            </div>
+            
+            <!-- <div class="form-group">
+                <label for="guest">Guest</label>
+                <input type="text" th:field="*{userId}" class="form-control" id="userId" placeholder="Enter guest">
+            </div> -->
+            <button type="submit" class="btn btn-primary">Update</button>
+        </form>
+        <a href="/" class="btn btn-secondary">Go Home</a>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+</body>
+</html>

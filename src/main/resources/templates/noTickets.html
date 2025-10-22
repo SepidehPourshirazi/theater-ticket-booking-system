@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Tickets</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+    <h1>No Tickets</h1>
+        <img src="path_to_your_image.jpg" class="img-fluid" alt="Your Image">
+        <h3 class="mt-3">Your total price: 0.00 (without tax)</h3>
+        <h4>total tax: 0.00</h4>
+        <h4>total including tax: 0.00</h4>
+        <a href="/addTicket" class="btn btn-success">Add ticket</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-secondary">Logout</button>
+        </form>
+    </div>
+</body>
+</html>

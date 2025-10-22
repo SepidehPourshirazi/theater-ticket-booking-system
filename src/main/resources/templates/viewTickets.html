@@ -1,0 +1,122 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Tickets</title>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+</head>
+<body>
+    <div class="container">
+        <h1>View Tickets</h1>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Event Date</th>
+                    <th>Event Time</th>
+                    <th>Venue</th>
+                    <th>Seat Number</th>
+                    <th>Guest</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ticket : ${tickets}">
+                    <td th:text="${ticket.id}">1</td>
+                    <td th:text="${ticket.name}">Concert A</td>
+                    <td th:text="${ticket.price}">50.00</td>
+                    <td th:text="${ticket.eventDate}">2024-07-20</td>
+                    <td th:text="${ticket.eventTime}">19:00</td>
+                    <td th:text="${ticket.venue}">Venue A</td>
+                    <td th:text="${ticket.seatNumber}">A1</td>
+                    <td th:text="${ticket.userId}">guest1</td>
+                    <td>
+                        <a th:href="@{/editTicket/{id}(id=${ticket.id})}" class="btn btn-primary">Edit</a>
+                        <a th:href="@{/deleteTicket/{id}(id=${ticket.id})}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="/" class="btn btn-secondary">Go Home</a>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Tickets</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+     <style>
+        body {
+            font-family: 'Georgia Pro', serif;  
+            background-color: #FFE0B2;;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #FFF3E0;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group label {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">View Tickets</h1>
+        
+        <img src="yanni-2.jpg" alt="Yanni Concert" class="img-fluid rounded mt-4"/>
+       
+        <table class="table table-bordered rounded mt-4">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Event Date</th>
+                    <th>Event Time</th>
+                    <th>Venue</th>
+                    <th>Seat Number</th>
+                    <th>Guest</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ticket : ${tickets}">
+                    <td th:text="${ticket.name}"></td>
+                    <td th:text="${ticket.price}"></td>
+                    <td th:text="${ticket.eventDate}"></td>
+                    <td th:text="${ticket.eventTime}"></td>
+                    <td th:text="${ticket.venue}"></td>
+                    <td th:text="${ticket.seatNumber}"></td>
+                    <td th:text="${ticket.userId}"></td>
+                    <td>
+                        <a th:href="@{/editTicket/{id}(id=${ticket.id})}" class="btn btn-warning">Edit</a>
+                        <a th:href="@{/deleteTicket/{id}(id=${ticket.id})}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="/addTicket" class="btn btn-success mt-2">Add Ticket</a>
+        <a href="/" type="button" class="btn btn-outline-primary mt-2">Go Home</a>
+        <a href="/logout" type="button" class="btn btn-outline-secondary mt-2">Logout</a>
+    </div>
+</body>
+</html>
+
+

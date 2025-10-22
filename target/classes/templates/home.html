@@ -1,0 +1,80 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome to the Concert</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .btn {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Diwali Festival</h1>
+        <p>Get your tickets now</p>
+        <img src="diwali_festival_image.jpg" alt="Diwali Festival" class="img-fluid"/>
+        <div>
+            <a href="/login" class="btn btn-primary">Login</a>
+            <a href="/register" class="btn btn-secondary">Register as Guest</a>
+            <a href="/viewTickets" class="btn btn-info">View Tickets</a>
+        </div>
+    </div>
+</body>
+</html>
+ -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+     <style>
+        body {
+            font-family: 'Georgia Pro', serif;  
+            background-color: #FFE0B2;;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #FFF3E0;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group label {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5 text-center">
+        <h1>Welcome  <span class="text-info" th:if="${isAuth}" th:text="${username}" /> to the Ticket Management System</h1>
+
+        <img src="yanni.png" alt="Yanni Concert" class="img-fluid rounded mt-4" />
+        <div class="mt-4">
+             <div class="form-group" th:if="${isAuth == false}" >
+                <a href="/login" class="btn btn-info btn-lg mt-2">Login</a>
+                <a href="/register" class="btn btn-secondary btn-lg mt-2">Register as Guest</a>
+            </div>
+            
+            <div class="form-group" th:if="${isAuth}" >
+            <a href="/viewTickets" class="btn btn-warning btn-lg mt-2">View Tickets</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+ 

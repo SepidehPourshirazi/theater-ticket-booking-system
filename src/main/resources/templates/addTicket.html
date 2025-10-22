@@ -1,0 +1,135 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Ticket</title>
+    
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Add Ticket</h1>
+        <form th:action="@{/insertTicket}" th:object="${ticket}" method="post">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" th:field="*{name}" class="form-control" id="name" placeholder="Enter name">
+            </div>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="text" th:field="*{price}" class="form-control" id="price" placeholder="Enter price">
+            </div>
+            <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="text" th:field="*{eventDate}" class="form-control" id="eventDate" placeholder="Enter event date">
+            </div>
+            <div class="form-group">
+                <label for="eventTime">Event Time</label>
+                <input type="text" th:field="*{eventTime}" class="form-control" id="eventTime" placeholder="Enter event time">
+            </div>
+            <div class="form-group">
+                <label for="venue">Venue</label>
+                <input type="text" th:field="*{venue}" class="form-control" id="venue" placeholder="Enter venue">
+            </div>
+            <div class="form-group">
+                <label for="seatNumber">Seat Number</label>
+                <input type="text" th:field="*{seatNumber}" class="form-control" id="seatNumber" placeholder="Enter seat number">
+            </div>
+            <div class="form-group">
+                <label for="guest">Guest</label>
+                <select th:field="*{guest}" class="form-control">
+                    <option th:each="user : ${guests}" th:value="${user.username}" th:text="${user.username}"></option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Ticket</button>
+        </form>
+        <a href="/" class="btn btn-secondary">Go Home</a>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+</body>
+</html>
+
+ -->
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Ticket</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+     <style>
+        body {
+            font-family: 'Georgia Pro', serif;  
+            background-color: #FFE0B2;;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 850px;
+            margin: 10px auto;
+            padding: 30px;
+            background: #FFF3E0;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group label {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Add Ticket</h1>
+        <br>
+        <img src="yanni-7.jpg" alt="Yanni Concert" class="img-fluid"/>
+        <br>
+        <br>
+        <form action="/addTicket" method="post">
+        
+         <div class="form-group" th:if="${isAdmin}" >
+                <label for="userId">Guest</label>
+                <select class="form-control" name="userId" id="userId">
+                    <option th:each="user : ${users}" th:text="${user.username}" th:value="${user.userId}" ></option>
+                </select>
+            </div>
+        
+            <div class="form-group">
+                <label for="name">Ticket Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" step="0.01" class="form-control" id="price" name="price" required>
+            </div>
+            <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="date" class="form-control" id="eventDate" name="eventDate" required>
+            </div>
+            <div class="form-group">
+                <label for="eventTime">Event Time</label>
+                <input type="time" class="form-control" id="eventTime" name="eventTime" required>
+            </div>
+            <div class="form-group">
+                <label for="venue">Venue</label>
+                <input type="text" class="form-control" id="venue" name="venue" required>
+            </div>
+            <div class="form-group">
+                <label for="seatNumber">Seat Number</label>
+                <input type="text" class="form-control" id="seatNumber" name="seatNumber" required>
+            </div>
+           
+            <button type="submit" class="btn btn-success mt-2">Add Ticket</button>
+             <a href="/" class="btn btn-outline-primary mt-2">Go Home</a>
+             <a href="/logout" class="btn btn-outline-secondary mt-2">Logout</a>
+        </form>
+ 
+    </div>
+</body>
+</html>
+
+ 
